@@ -64,6 +64,11 @@ public class MovimientoJugador : MonoBehaviour
 
         renderizador = GetComponent<SpriteRenderer>();
         animador = GetComponent<Animator>();
+
+        // Altavoz del jugador: si el objeto no tiene uno, se añade
+        efectosSonido = GetComponent<AudioSource>();
+        if (efectosSonido == null)
+            efectosSonido = gameObject.AddComponent<AudioSource>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -129,7 +134,10 @@ public class MovimientoJugador : MonoBehaviour
 
         Debug.DrawRay(transform.position, Vector2.down * longitudRaycast, colorRayo);
 
-        if (accionSaltar.action.WasPressedThisFrame() && estaTocandoSuelo)
+        // Abajo + salto sobre una plataforma atravesable sirve para bajar, no para saltar
+        bool quiereBajar = TryGetComponent(out BajarPlataformaAtravesable bajar) && bajar.QuiereBajar();
+
+        if (accionSaltar.action.WasPressedThisFrame() && estaTocandoSuelo && !quiereBajar)
         {
             saltoPendiente = true;
         }
@@ -247,7 +255,7 @@ public class MovimientoJugador : MonoBehaviour
         vulnerable = false;
         vidas--;
 
-        if (vidaSonido == null)
+        if (vidaSonido != null)
             efectosSonido.PlayOneShot(vidaSonido);
 
         hud.SetVidas(vidas);
