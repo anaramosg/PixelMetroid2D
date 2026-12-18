@@ -288,7 +288,7 @@ public class MovimientoJugador : MonoBehaviour
             return;
         }
         controlDatosJuego.GuardarResultado(false, 0);
-        SceneManager.LoadScene("FinNivel");
+        SceneManager.LoadScene("Final");
 //        Debug.Log("Juego finalizado.!");
 //        gameObject.SetActive(false);
 
@@ -302,6 +302,7 @@ public class MovimientoJugador : MonoBehaviour
         fisica.linearVelocity = Vector2.zero;
 
         controlDatosJuego.GuardarResultado(true, puntuacion);
+        SceneManager.LoadScene("Final");
     }
 
     private void inicializarHud()

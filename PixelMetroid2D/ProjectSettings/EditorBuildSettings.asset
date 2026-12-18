@@ -20,7 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Menu.unity
     guid: 0c47db6db22d761448fb4b70fbcdcbcc
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Nivel1.unity
     guid: ce96f3c6ace2f76479cec0860f1f9f4a
   - enabled: 1
@@ -29,4 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Final.unity
     guid: f813efd3b6503b24b954f63773fbb0ff
+  - enabled: 1
+    path: Assets/Scenes/Nivel1_Mapa.unity
+    guid: 6854c734bc4752c42a9e8ac98cd1ceb1
   m_configObjects: {}

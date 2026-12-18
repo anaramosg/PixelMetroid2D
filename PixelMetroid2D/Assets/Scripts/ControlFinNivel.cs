@@ -16,7 +16,12 @@ public class ControlFinNivel : MonoBehaviour
         }
 
         ControlDatosJuego datosJuego = ControlDatosJuego.Instancia;
-        mensajeFinal.text = datosJuego.HaGanado ? 
+
+        // Si abres esta escena sola (sin pasar por el nivel) no hay datos de la partida
+        if (datosJuego == null)
+            return;
+
+        mensajeFinal.text = datosJuego.HaGanado ?
             "¡Has ganado!\n Puntuación obtenida: " + datosJuego.Puntuacion
             : "Lo siento has perdido";
     }

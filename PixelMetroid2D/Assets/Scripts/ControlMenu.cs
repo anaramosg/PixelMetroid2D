@@ -6,7 +6,7 @@ public class ControlMenu : MonoBehaviour
 {
     public void jugar()
     {
-        SceneManager.LoadScene("Nivel1");
+        SceneManager.LoadScene("Nivel1_Mapa");
     }
 
     public void verCreditos()
